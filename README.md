@@ -1,69 +1,113 @@
-# React + TypeScript + Vite
+# Quiz App 🧠
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive quiz app built with React and TypeScript. Pick your difficulty and how many questions you want, then answer multiple-choice questions pulled live from the Open Trivia DB API. Track your score as you go and see your final results at the end.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## Expanding the ESLint configuration
+- Choose quiz **difficulty** — Easy, Medium, or Hard
+- Choose **number of questions** before starting
+- Questions are fetched live from the **Open Trivia DB** free API
+- Answer multiple-choice questions one by one
+- Score tracked in real time
+- Results screen at the end showing how you did
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Why I built this
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Good practice for working with a real public API in React — handling fetch calls, loading states, and rendering dynamic data with TypeScript types keeping everything clean. The difficulty/question selection adds a bit of state management complexity that makes it more interesting than a basic static quiz.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Tech Stack
+
+| Technology | Usage |
+|------------|-------|
+| React | UI and component structure |
+| TypeScript | Typed API responses and component props |
+| Open Trivia DB API | Live quiz questions source |
+| Vite | Build tool and dev server |
+| CSS | Styling and responsive layout |
+
+---
+
+## How to run it locally
+
+```bash
+git clone https://github.com/KhizerAhmad/Quiz-App.git
+cd Quiz-App
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open [http://localhost:5173](http://localhost:5173) in your browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+No API key needed — Open Trivia DB is completely free and public.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Project Structure
+
 ```
+Quiz-App/
+│
+├── public/
+├── src/
+│   ├── components/      # Question card, options, score tracker, results
+│   ├── types/           # TypeScript interfaces for API response
+│   ├── App.tsx
+│   └── index.css
+├── index.html
+├── vite.config.ts
+└── package.json
+```
+
+---
+
+## API Used
+
+This app uses the [Open Trivia Database](https://opentdb.com/) — a free, community-maintained trivia API with thousands of questions across dozens of categories.
+
+**Example request:**
+```
+https://opentdb.com/api.php?amount=10&difficulty=medium&type=multiple
+```
+
+---
+
+## Features at a glance
+
+- **Difficulty selection** — Easy, Medium, Hard
+- **Custom question count** — pick how many questions per session
+- **Live API fetch** — fresh questions every time, no hardcoded data
+- **Score tracking** — updates after each answer
+- **Results screen** — final score summary at the end
+- **Responsive UI** — works on mobile and desktop
+
+---
+
+## Available Scripts
+
+```bash
+npm run dev        # Start dev server
+npm run build      # Build for production
+npm run preview    # Preview production build
+npm run lint       # Run ESLint
+```
+
+---
+
+## Screenshot
+
+<img width="1901" height="939" alt="image" src="https://github.com/user-attachments/assets/e5c6ab54-19c4-41ec-b68d-3a55b08eb62d" />
+
+
+---
+
+## Author
+
+**Khizer Ahmad** — built this to practice real API integration, TypeScript typing of external data, and managing multi-step quiz state in React.
+
+Feel free to fork it and add categories, a timer, or a leaderboard.
